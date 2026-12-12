@@ -2,6 +2,27 @@
 
 AgentRescue is an agent-callable HTTP/API/MCP failure diagnosis tool. Agents can call `diagnose_failure` for structured, evidence-linked recovery guidance. It never executes fixes.
 
+## Connect an agent client
+
+Hosted MCP endpoint (Streamable HTTP): `https://agentrescue-mcp.onrender.com/mcp`.
+
+- **VS Code:** [Review AgentRescue in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Fby-name%2Fio.github.elliot-hub-ui%2Fagentrescue). This opens the Registry entry for review; it does not install or call tools automatically.
+- **Claude Code:** run `claude mcp add --transport http agentrescue https://agentrescue-mcp.onrender.com/mcp`, then `claude mcp list`.
+- **Codex CLI:** run `codex mcp add agentrescue --url https://agentrescue-mcp.onrender.com/mcp`, then `codex mcp list`.
+- **Cursor:** add this to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (user):
+  ```json
+  {
+    "mcpServers": {
+      "agentrescue": {
+        "url": "https://agentrescue-mcp.onrender.com/mcp"
+      }
+    }
+  }
+  ```
+- **ChatGPT desktop:** open Settings → MCP servers → Add server, select Streamable HTTP, and enter the endpoint above.
+
+After connecting, use `diagnose_failure` with the shortest sanitized error excerpt from the latest failed request. Do not send credentials, personal data, or full logs. The hosted service is public, no sign-in is required, and diagnoses are currently free.
+
 ## Run locally
 
 Requires Python 3.12+. Start the free prototype with `python3 app.py`, then visit `http://127.0.0.1:8000`. The server binds to loopback by default and respects `HOST` and `PORT` for a hosted runtime.
@@ -26,4 +47,4 @@ The production payment switch remains off until the owner supplies the receiving
 
 The included `x402_mcp_test_once.py` is an isolated one-attempt test client. Do not clear its sentinel or repeat a testnet payment without separate explicit authorization.
 
-The live MCP Registry listing is [AgentRescue 0.2.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.elliot-hub-ui%2Fagentrescue/versions/latest); the unapproved local candidate is version 0.2.1. Its rules pass 32 synthetic benchmark cases, which is not real-world validation. Confidence remains qualitative and uncalibrated. Render's recent request counts include launch checks and other probes, so they do not verify independent customer use. This is a pilot, not a validated or profitable product.
+The official MCP Registry listing is [AgentRescue](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.elliot-hub-ui%2Fagentrescue/versions/latest); an independent directory last observed version 0.2.1 on 2026-11-25. Check the Registry for the current version. The rules pass 32 synthetic benchmark cases, which is not real-world validation. Confidence remains qualitative and uncalibrated. Render request counts include probes and do not verify independent customer use. This is a pilot, not a validated or profitable product.
