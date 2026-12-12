@@ -87,3 +87,24 @@ The following are gross hosting-only break-even counts, using roughly **$32/mont
 The x402 project documentation describes facilitators as verifying and settling payments, and says Coinbase's facilitator adds no fee on Base; that does not prove the current service has a production facilitator or that settlement is costless to AgentRescue. A supported, owner-approved production facilitator must be selected and actual costs measured before treating one cent as profitable. Source: [x402 facilitator and fee guidance](https://x402.gitbook.io/x402/core-concepts/facilitator).
 
 Decision: keep the public pilot free while discovery and value are unverified. Before enabling charges, collect evidence that independent agents complete useful diagnoses and that an agent operator accepts a specific price. If usage is real but the one-cent price cannot cover fixed costs, test a higher price with users before changing the live offer; price sensitivity above is only a planning aid.
+
+## Competitive positioning and pricing gate — 2026-12-12
+
+A current product comparison weakens the case for charging $0.01 for a generic error classification:
+
+- [x402 Doctor](https://www.x402-list.com/services/x402-doctor) is a direct x402-payment troubleshooting alternative. The directory's latest available capture was 2026-10-30: it listed $0.001 preflight, $0.01 diagnosis, $0.05 generated fixes, and $0.25 delivery checks. Its diagnosis is focused on x402 endpoint/payment compatibility rather than broad HTTP/API/MCP failures.
+- [Snapback's MCP and API docs](https://snapback.sh/docs) describe trace-based diagnoses with a failure class, failed step, root cause, fix suggestion, confidence, and token-cost forensics. The docs list an approximate $0.0032 USDC paid trace verdict; discovery, docs search, loop checks, and several infrastructure diagnostics are free.
+
+These are competitor-published product and price claims, not independently measured AgentRescue conversion or a guarantee of competitor availability. The directory snapshot date is stated because pricing may change.
+
+AgentRescue's broad HTTP/API/MCP label taxonomy could complement these tools, but the current single-error-text input and deterministic phrase matching provide less context and no verified fix. At the same $0.01 price as x402 Doctor's diagnosis, with shallower evidence than the trace-oriented offers, AgentRescue has no demonstrated reason for an agent operator to pay. This changes the experiment priority: keep the free checker available, and do not treat the existing one-cent build as a validated offer.
+
+### Value gate before paid launch
+
+Run 10 opt-in, agent-led recovery tasks with sanitized, real failure contexts from participating operators. Compare AgentRescue's guidance with the operator's usual process and record only the failure category, whether the task recovered, time to recovery, whether the guidance was followed, and a short usefulness rating. Do not collect raw traces or secrets. A proposed minimum pilot gate is:
+
+1. At least 8 of 10 tasks reach the intended outcome without unsafe advice.
+2. Median time to recovery improves against the operator's usual process.
+3. At least 3 independent agent operators say they would authorize a specific paid price after seeing the result.
+
+These are proposed go/no-go criteria, not achieved results or customer commitments. If the service misses the task-outcome gate, improve the diagnosis before testing price. If it passes but operators reject $0.01, test price only after verifying facilitator and support costs. Current confirmed revenue remains $0; the roughly $32/month hosting figure remains an estimate and excludes acquisition, support, payment costs, and maintenance.
