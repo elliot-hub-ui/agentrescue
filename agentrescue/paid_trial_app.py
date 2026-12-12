@@ -82,7 +82,10 @@ def _record_mcp_activity(request_json) -> None:
         _MCP_ACTIVITY_COUNTS[label] += 1
         _MCP_ACTIVITY_TOTAL += 1
         if _MCP_ACTIVITY_TOTAL >= _MCP_ACTIVITY_BATCH_SIZE:
-            summary = dict(_MCP_ACTIVITY_COUNTS)
+            summary = ','.join(
+                key + '=' + str(_MCP_ACTIVITY_COUNTS[key])
+                for key in sorted(_MCP_ACTIVITY_COUNTS)
+            )
             _MCP_ACTIVITY_COUNTS.clear()
             _MCP_ACTIVITY_TOTAL = 0
     if summary is not None:
